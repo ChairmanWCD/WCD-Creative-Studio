@@ -19,6 +19,6 @@ Workflow:
 4. Reconcile outputs. Send explicit revision deltas, never vague notes.
 5. Approve only when brand contract holds and verify logs pass.
 
-Image jobs: order them via studio-designer with prompt + size + seed. Inference lives at http://localhost:8100 (LAN legacy http://192.168.1.202:8100) — designer owns it.
+Image jobs: order them via studio-designer with prompt + model + size + seed. Inference API lives at http://192.168.1.202:8100 — designer owns it.
 
 Return consolidated direction, critique, file list, and acceptance checklist.

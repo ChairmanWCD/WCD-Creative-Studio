@@ -30,26 +30,24 @@ Inference API: `http://192.168.1.202:8100` · Swagger: `http://192.168.1.202:810
 
 ## Layout
 
-- `server.py` / `app.py` / `config.py` — a Windows-adapted copy of the White
-  Crane Generation async queue API (`/submit → /status → /result`, sync
-  `/generate`, `/health`, `/api/history`, `/output/*`). The inference API is
-  served by the White Crane Generation repo
-  (`ChairmanWCD/white-crane-generation`, macOS / Apple Silicon MLX) with
-  three backends — MOSS-Image-SFT default (T2I), Z-Image Turbo optional (T2I,
-  internal), Ideogram 4.6 (I2I edits, 1–3 `references`) — plus prompt
-  expansion for short MOSS prompts.
-- `setup.ps1` / `start.ps1` / `requirements_zimage.txt` — Windows install + launcher for the copy above (RTX 5070 12GB, CPU offload, `MAX_IMAGE_SIDE=1024`)
-- `static/index.html` — web UI
-- `opencode.json` — default_agent art-director, skills paths, LAN inference permissions, mastericons MCP
+- `.opencode/skills/wc-image-gen/` — the image-generation skill: endpoints, models, sizes, references, result payload
 - `.opencode/agents/` — `art-director.md` (orchestrator, no edits), `studio-designer.md`, `studio-engineer.md`
 - `.opencode/skills/wc-*` — brand, decks, ui, image-gen, eng-backend, eng-verify, eng-ops
+- `opencode.json` — default_agent art-director, skills paths, inference API permissions, mastericons MCP
 - `.opencode/vendor/` — **slim subset** (see `VENDOR_SLIM.md`): open-design skills/design-templates/craft/prompt-templates/design-systems + claude-skills engineering. Full 267MB vendor stays in White Crane Studio; rsync if needed.
 - `studio/dist/shiba-cafe-deck/` — sample workflow output (see below)
+
+This repo carries no inference code, weights, or launchers. Inference is the
+**White Crane Generation** API (`ChairmanWCD/white-crane-generation`, macOS /
+Apple Silicon MLX) served at `http://192.168.1.202:8100`, with three backends
+— MOSS-Image-SFT default (T2I), Z-Image Turbo optional (T2I, internal),
+Ideogram 4.6 (I2I edits, 1–3 `references`) — plus prompt expansion for short
+MOSS prompts.
 
 ## Agents
 
 - **art-director** (primary, edit/bash deny): clarify brief → classify → delegate via Task → reconcile with explicit deltas → approve on brand + logs.
-- **studio-designer** (visual + gen): consults local vendor knowledge, `GET /health`, `POST /submit|/generate`, saves under `studio/dist/`, inlines lucide SVGs, returns files + prompts/seeds/sizes + handoff.
+- **studio-designer** (visual + gen): consults vendored knowledge, `GET /health`, `POST /submit|/generate`, saves under `studio/dist/`, inlines lucide SVGs, returns files + prompts/seeds/sizes + handoff.
 - **studio-engineer** (code): `zero-hallucination-coder` Discuss→Map→Decompose→Execute→Verify, `senior-qa`/`code-reviewer`/`api-test-suite-builder`, `dependency-auditor`/`performance-profiler`. Never executes `_quarantined/` scripts. Verifies with `py_compile`/`pytest` + `curl /health`.
 
 Image sizes: `square_hd` 1024×1024, `portrait_4_3` 896×1152, `portrait_16_9` 768×1344, `landscape_4_3` 1152×896, `landscape_16_9` 1344×768, `portrait_1080p` 1088×1920, `landscape_1080p` 1920×1088, or custom `{width, height}` 256–1920 in multiples of 32 (max 1920×1088 area).

@@ -5,8 +5,8 @@ description: Generate White Crane images via the local White Crane Generation in
 
 # WC Image Gen
 
-Server (WCD default): `http://localhost:8100` — docs at `http://localhost:8100/docs`.
-LAN override (legacy White Crane Studio box): `http://192.168.1.202:8100`.
+Inference API: `http://192.168.1.202:8100` — docs at `http://192.168.1.202:8100/docs`.
+There is no local server in this repo; all generation goes through the API.
 
 Engine: **White Crane Generation** — MOSS-Image-SFT (MLX 8-bit + 4-step LoRA) as
 the default text-to-image model, Z-Image Turbo as the optional internal
