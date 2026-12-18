@@ -32,7 +32,7 @@ Live server: `http://localhost:8100` (LAN legacy: `http://192.168.1.202:8100`). 
 - `setup.ps1` / `start.ps1` / `requirements_zimage.txt` — Windows-native install + launcher (RTX 5070 12GB, CPU offload, `MAX_IMAGE_SIDE=1024`)
 - `static/index.html` — web UI
 - `opencode.json` — default_agent art-director, skills paths, localhost + LAN inference permissions, mastericons MCP
-- `.opencode/agent/` — `art-director.md` (orchestrator, no edits), `studio-designer.md`, `studio-engineer.md`
+- `.opencode/agents/` — `art-director.md` (orchestrator, no edits), `studio-designer.md`, `studio-engineer.md`
 - `.opencode/skills/wc-*` — brand, decks, ui, image-gen, eng-backend, eng-verify, eng-ops
 - `.opencode/vendor/` — **slim subset** (see `VENDOR_SLIM.md`): open-design skills/design-templates/craft/prompt-templates/design-systems + claude-skills engineering. Full 267MB vendor stays in White Crane Studio; rsync if needed.
 - `studio/dist/shiba-cafe-deck/` — sample workflow output (see below)

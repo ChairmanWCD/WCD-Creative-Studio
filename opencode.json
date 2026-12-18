@@ -5,7 +5,8 @@
       "curl http://192.168.1.202:8100/*": "allow"
     },
     "webfetch": "allow"
-  },   "skills": {
+  },
+  "skills": {
     "paths": [
       ".opencode/skills",
       ".opencode/vendor/open-design/skills",
